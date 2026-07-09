@@ -1,0 +1,114 @@
+:root{
+  --page:#f7f5ef; --surface:#fffdf8; --ink:#211c11; --ink-2:#5c5646; --muted:#8d8776;
+  --accent:#9a6a00; --accent-soft:#c8952c; --hairline:#e6e1d3; --grid:#ece7d9;
+  --chart-gold:#9a6a00; --chart-blue:#2a78d6; --crisis:rgba(208,59,59,.08); --crisis-ink:#a53030;
+  --wash:rgba(154,106,0,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page:#12100b; --surface:#1d1a13; --ink:#f1ecdf; --ink-2:#b3ac9a; --muted:#8d8776;
+    --accent:#e0b153; --accent-soft:#b48620; --hairline:#2e2a20; --grid:#2a261c;
+    --chart-gold:#b48620; --chart-blue:#4a8ee0; --crisis:rgba(230,103,103,.10); --crisis-ink:#e08080;
+    --wash:rgba(224,177,83,.07);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.wrap{max-width:960px; margin:0 auto; padding:0 24px 96px}
+h1,h2,h3,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif; font-weight:400; text-wrap:balance}
+p{max-width:68ch}
+.eyebrow{
+  font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent);
+  font-weight:600; margin:0 0 10px;
+}
+section{margin-top:96px}
+.rule{border:none; border-top:1px solid var(--hairline); margin:0}
+
+/* ---------- hero ---------- */
+header{padding:88px 0 0; text-align:left}
+.verse{font-family:Georgia,serif; font-style:italic; font-size:20px; color:var(--ink-2); margin:0 0 28px}
+.verse b{color:var(--accent); font-style:normal; font-weight:600; font-size:14px; letter-spacing:.08em}
+h1{font-size:clamp(44px,7vw,76px); line-height:1.04; margin:0 0 18px; letter-spacing:-.01em}
+h1 .gold{color:var(--accent)}
+.lede{font-size:19px; color:var(--ink-2); margin:0 0 48px; max-width:60ch}
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px}
+.tile{
+  background:var(--surface); border:1px solid var(--hairline); border-radius:10px;
+  padding:20px 20px 16px;
+}
+.tile .num{font-family:Georgia,serif; font-size:38px; line-height:1.05; color:var(--accent)}
+.tile .num small{font-size:20px}
+.tile .cap{font-size:13.5px; color:var(--ink-2); margin-top:6px; line-height:1.45}
+
+/* ---------- section headers ---------- */
+h2{font-size:clamp(28px,4vw,38px); margin:6px 0 14px}
+.intro{color:var(--ink-2); margin-bottom:34px}
+
+/* ---------- timeline ---------- */
+.frise{position:relative; margin-top:40px; padding-left:34px}
+.frise::before{content:""; position:absolute; left:8px; top:6px; bottom:6px; width:2px; background:var(--hairline)}
+.jalon{position:relative; padding:0 0 30px}
+.jalon::before{
+  content:""; position:absolute; left:-31px; top:7px; width:11px; height:11px; border-radius:50%;
+  background:var(--accent); border:2px solid var(--page);
+}
+.jalon.quiet::before{background:var(--muted)}
+.jalon .date{font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:600}
+.jalon .t{font-family:Georgia,serif; font-size:19px; margin:2px 0 3px}
+.jalon .d{font-size:14.5px; color:var(--ink-2); max-width:62ch}
+
+/* ---------- chart cards ---------- */
+.card{
+  background:var(--surface); border:1px solid var(--hairline); border-radius:12px;
+  padding:26px 26px 18px; margin:26px 0;
+}
+.card h3{font-size:21px; margin:0 0 2px}
+.card .sub{font-size:13.5px; color:var(--muted); margin:0 0 18px}
+.chart-scroll{overflow-x:auto}
+svg{display:block; width:100%; height:auto; min-width:640px}
+.ax{font-size:11.5px; fill:var(--muted); font-family:system-ui,sans-serif}
+.axt{font-variant-numeric:tabular-nums}
+.lbl{font-size:12px; fill:var(--ink-2); font-family:system-ui,sans-serif; font-weight:600}
+.lbl-strong{font-size:12.5px; fill:var(--ink); font-family:system-ui,sans-serif; font-weight:700}
+.gridline{stroke:var(--grid); stroke-width:1}
+.baseline{stroke:var(--hairline); stroke-width:1.5}
+.note{font-size:13px; color:var(--muted); margin:12px 2px 4px}
+.legend{display:flex; gap:22px; flex-wrap:wrap; font-size:13px; color:var(--ink-2); margin:2px 0 14px}
+.legend .sw{display:inline-block; width:14px; height:4px; border-radius:2px; vertical-align:middle; margin-right:7px}
+
+/* ---------- chips ---------- */
+.chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:18px}
+.chip{
+  font-size:13px; color:var(--ink-2); background:var(--wash); border:1px solid var(--hairline);
+  border-radius:999px; padding:5px 13px;
+}
+.chip b{color:var(--accent); font-weight:600}
+
+/* ---------- PB table ---------- */
+table{border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums}
+th{font-size:11.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:600; text-align:left; padding:8px 14px 8px 0; border-bottom:1px solid var(--hairline)}
+td{padding:9px 14px 9px 0; border-bottom:1px solid var(--hairline); color:var(--ink-2)}
+td.v{color:var(--ink); font-weight:600}
+
+/* ---------- grace / closing ---------- */
+.grace{
+  margin-top:110px; border-top:1px solid var(--hairline); padding-top:64px; text-align:center;
+}
+.grace .verse{font-size:24px; margin-bottom:30px}
+.grace p{margin:0 auto 16px; color:var(--ink-2)}
+.amen{font-family:Georgia,serif; font-size:30px; color:var(--accent); margin-top:36px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease}
+.rv.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){ .rv{opacity:1; transform:none; transition:none} }
+
+@media (max-width:640px){
+  header{padding-top:56px}
+  section{margin-top:72px}
+  .card{padding:18px 16px 12px}
+}
